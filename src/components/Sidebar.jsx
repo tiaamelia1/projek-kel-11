@@ -1,62 +1,93 @@
-import {Home,Bed,CreditCard,FileWarning,Bell,User,LogOut,Users,Wallet,BarChart3,
+import {
+  Home,
+  Bed,
+  CreditCard,
+  FileWarning,
+  Bell,
+  User,
+  LogOut,
+  Users,
+  Wallet,
+  BarChart3,
 } from "lucide-react";
+import { NavLink, useNavigate } from "react-router-dom";
 
-export default function Sidebar({ goTo, active, role = "user" }) {
+export default function Sidebar({ role = "user" }) {
+  const navigate = useNavigate();
+
   const userMenus = [
-    { key: "dashboard", label: "Dashboard", icon: Home },
-    { key: "rooms", label: "Kamar Saya", icon: Bed },
-    { key: "payment", label: "Pembayaran", icon: CreditCard },
-    { key: "damage-report", label: "Laporan Kerusakan", icon: FileWarning },
-    { key: "notification", label: "Notifikasi", icon: Bell },
-    { key: "profile", label: "Profile", icon: User },
+    { path: "/dashboard", label: "Dashboard", icon: Home },
+    { path: "/payment", label: "Pembayaran", icon: CreditCard },
+    { path: "/damage-report", label: "Laporan Kerusakan", icon: FileWarning },
+    { path: "/notification", label: "Notifikasi", icon: Bell },
+    { path: "/profile", label: "Profile", icon: User },
   ];
 
   const adminMenus = [
-    { key: "admin-dashboard", label: "Dashboard", icon: Home },
-    { key: "manage-tenant", label: "Kelola Penghuni", icon: Users },
-    { key: "rooms", label: "Kelola Kamar", icon: Bed },
-    { key: "payment", label: "Pembayaran Masuk", icon: Wallet },
-    { key: "damage-report", label: "Laporan Kerusakan", icon: FileWarning },
-    { key: "finance-report", label: "Laporan Keuangan", icon: BarChart3 },
+    { path: "/admin-dashboard", label: "Dashboard", icon: Home },
+    { path: "/manage-tenant", label: "Kelola Penghuni", icon: Users },
+    { path: "/manage-room", label: "Kelola Kamar", icon: Bed },
+    { path: "/admin-payment", label: "Pembayaran Masuk", icon: Wallet },
+    { path: "/admin-damage-report", label: "Laporan Kerusakan", icon: FileWarning },
+    { path: "/finance-report", label: "Laporan Keuangan", icon: BarChart3 },
   ];
 
   const menus = role === "admin" ? adminMenus : userMenus;
 
   return (
-    <aside className="bg-[#d9d9d9] min-h-screen px-5 py-6 flex flex-col">
-      <div className="flex items-center gap-2 font-black mb-8">
-        <div className="w-4 h-4 rounded-full bg-black"></div>
-        <span>KosKita</span>
+    <aside className="fixed left-0 top-0 z-50 flex h-screen w-72 flex-col bg-gradient-to-b from-[#8735a6] via-[#6d28d9] to-[#3b0764] px-5 py-6 text-white shadow-2xl">
+      <div className="mb-10 flex items-center gap-3">
+        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-xl font-black text-[#8735a6] shadow">
+          K
+        </div>
+
+        <div>
+          <h1 className="text-xl font-black">SiMaKos</h1>
+          <p className="text-xs text-purple-200">
+            {role === "admin" ? "Admin Panel" : "Penghuni Kos"}
+          </p>
+        </div>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-3">
         {menus.map((menu) => {
           const Icon = menu.icon;
 
           return (
-            <button
-              key={menu.key}
-              onClick={() => goTo(menu.key)}
-              className={`flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-bold text-left ${
-                active === menu.key
-                  ? "bg-white"
-                  : "hover:bg-white/60"
-              }`}
+            <NavLink
+              key={menu.path}
+              to={menu.path}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition-all ${
+                  isActive
+                    ? "bg-white text-[#8735a6] shadow-lg"
+                    : "text-purple-100 hover:bg-white/15 hover:text-white"
+                }`
+              }
             >
-              <Icon size={18} />
+              <Icon size={20} />
               {menu.label}
-            </button>
+            </NavLink>
           );
         })}
       </div>
 
-      <button
-        onClick={() => goTo("login")}
-        className="mt-auto flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-bold hover:bg-white/60"
-      >
-        <LogOut size={18} />
-        Logout
-      </button>
+      <div className="mt-auto">
+        <div className="mb-4 rounded-2xl bg-white/10 p-4">
+          <p className="text-xs text-purple-200">Login sebagai</p>
+          <h3 className="font-black">
+            {role === "admin" ? "Pemilik Kos" : "Dinda"}
+          </h3>
+        </div>
+
+        <button
+          onClick={() => navigate("/login")}
+          className="flex w-full items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-bold transition hover:bg-red-500"
+        >
+          <LogOut size={20} />
+          Logout
+        </button>
+      </div>
     </aside>
   );
 }

@@ -1,105 +1,250 @@
 import MainLayout from "../layouts/MainLayout";
 import PageHeader from "../components/PageHeader";
-import StatCard from "../components/StatCard";
 
 export default function AdminDashboard({ goTo }) {
   return (
     <MainLayout role="admin" active="admin-dashboard" goTo={goTo}>
-      <PageHeader
-        title="Halo, Admin 👋"
-        subtitle="Ringkasan informasi kos anda"
-        rightContent={<p className="font-bold text-sm">Mei 2025</p>}
-      />
+      <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
+        <div className="relative overflow-hidden border border-[#BFE6DE] bg-gradient-to-r from-[#CDEEE7] via-[#B7E7DE] to-[#9EDFD4] p-7 shadow-sm">
+          <div className="relative">
+            <PageHeader
+              title="Dashboard Admin"
+              subtitle="Pantau aktivitas kos, pembayaran, kamar, dan laporan penghuni."
+              rightContent={
+                <div className="border border-[#A7D9CF] bg-white px-4 py-2 text-xs font-semibold text-teal-700 shadow-sm">
+                  {new Date().toLocaleDateString("id-ID", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </div>
+              }
+            />
 
-      <div className="grid grid-cols-4 gap-5 mb-6">
-        <StatCard title="Total Penghuni" value="24" />
-        <StatCard title="Kamar Terisi" value="20" />
-        <StatCard title="Kamar Kosong" value="4" />
-        <StatCard
-          title="Pemasukan Bulan Ini"
-          value="5.000.000"
-          color="green"
-        />
-      </div>
+            <div className="mt-6 grid grid-cols-4 gap-4">
+              <StatBox
+                title="Total Penghuni"
+                value="24"
+                note="+3 bulan ini"
+                color="blue"
+              />
 
-      <div className="grid grid-cols-2 gap-6">
-        <div className="bg-white border-2 border-[#8735a6] rounded-xl p-5">
-          <h3 className="font-black mb-5">Pembayaran Masuk Terbaru</h3>
+              <StatBox
+                title="Kamar Terisi"
+                value="20"
+                note="80% okupansi"
+                color="teal"
+              />
 
-          <PaymentRow
-            name="Dinda"
-            room="A-001"
-            amount="Rp.500.000"
-            status="Lunas"
-            statusColor="green"
-          />
+              <StatBox
+                title="Kamar Kosong"
+                value="4"
+                note="Masih tersedia"
+                color="amber"
+              />
 
-          <PaymentRow
-            name="Dinda"
-            room="A-001"
-            amount="Rp.500.000"
-            status="Belum"
-            statusColor="red"
-          />
-
-          <PaymentRow
-            name="Dinda"
-            room="A-001"
-            amount="Rp.500.000"
-            status="Lunas"
-            statusColor="green"
-          />
-
-          <button className="text-green-600 font-bold text-sm mt-4 float-right">
-            Lihat Semua
-          </button>
+              <StatBox
+                title="Pemasukan Bulan Ini"
+                value="Rp 5.000.000"
+                note="Pendapatan berjalan"
+                color="emerald"
+              />
+            </div>
+          </div>
         </div>
 
-        <div className="bg-white border-2 border-[#8735a6] rounded-xl p-5">
-          <h3 className="font-black mb-5">Laporan Kerusakan Terbaru</h3>
+        
 
-          <div className="flex items-center justify-between text-sm py-3">
-            <div>
-              <p className="font-bold">AC Tidak Dingin</p>
-              <p className="text-gray-500 text-xs">Kamar A-01</p>
+        <div className="grid grid-cols-12 gap-5">
+          <div className="col-span-8 border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-5 flex items-center justify-between">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-teal-700">
+                  Transaksi
+                </p>
+                <h3 className="mt-1 text-lg font-semibold text-slate-900">
+                  Pembayaran Masuk Terbaru
+                </h3>
+                <p className="mt-1 text-xs text-slate-500">
+                  Ringkasan pembayaran penghuni kos bulan ini.
+                </p>
+              </div>
+
+              <button className="bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:opacity-90">
+                Lihat Semua
+              </button>
             </div>
 
-            <span className="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs font-black">
-              Diproses
-            </span>
+            <div className="border border-slate-200">
+              <div className="grid grid-cols-4 border-b border-teal-100 bg-teal-50 px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-teal-700">
+                <p>Penghuni</p>
+                <p>Nominal</p>
+                <p>Status</p>
+                <p className="text-right">Aksi</p>
+              </div>
+
+              <PaymentRow
+                name="Dinda"
+                room="A-001"
+                amount="Rp.500.000"
+                status="Lunas"
+                statusColor="green"
+              />
+
+              <PaymentRow
+                name="Dinda"
+                room="A-001"
+                amount="Rp.500.000"
+                status="Belum"
+                statusColor="red"
+              />
+
+              <PaymentRow
+                name="Dinda"
+                room="A-001"
+                amount="Rp.500.000"
+                status="Lunas"
+                statusColor="green"
+              />
+            </div>
           </div>
 
-          <button className="text-blue-600 font-bold text-sm mt-4 float-right">
-            Lihat Semua
-          </button>
+          <div className="col-span-4 space-y-5">
+            <div className="border border-slate-200 bg-white p-6 shadow-sm">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-teal-700">
+                Okupansi
+              </p>
+
+              <h3 className="mt-1 text-lg font-semibold text-slate-900">
+                Status Kamar
+              </h3>
+
+              <div className="mt-5">
+                <div className="mb-2 flex justify-between text-xs font-medium text-slate-600">
+                  <span>Kamar Terisi</span>
+                  <span>80%</span>
+                </div>
+
+                <div className="h-3 bg-slate-100">
+                  <div className="h-full w-[80%] bg-gradient-to-r from-[#0F766E] to-[#14B8A6]"></div>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="border border-teal-100 bg-teal-50 p-4">
+                  <p className="text-xs text-slate-500">Terisi</p>
+                  <p className="mt-1 text-xl font-semibold text-teal-700">20</p>
+                </div>
+
+                <div className="border border-amber-100 bg-amber-50 p-4">
+                  <p className="text-xs text-slate-500">Kosong</p>
+                  <p className="mt-1 text-xl font-semibold text-amber-700">4</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border border-amber-200 bg-white p-6 shadow-sm">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-600">
+                Maintenance
+              </p>
+
+              <h3 className="mt-1 text-lg font-semibold text-slate-900">
+                Laporan Kerusakan
+              </h3>
+
+              <div className="mt-5 border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">
+                      AC Tidak Dingin
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">Kamar A-01</p>
+                  </div>
+
+                  <span className="bg-amber-100 px-3 py-1 text-[11px] font-semibold text-amber-700">
+                    Diproses
+                  </span>
+                </div>
+
+                <p className="mt-4 text-xs leading-relaxed text-slate-600">
+                  Laporan sedang menunggu pengecekan dan tindak lanjut admin.
+                </p>
+              </div>
+
+              <button className="mt-5 w-full bg-gradient-to-r from-[#0F766E] to-[#14B8A6] py-3 text-xs font-semibold text-white shadow-sm transition hover:opacity-90">
+                Lihat Semua Laporan
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </MainLayout>
   );
 }
 
+function StatBox({ title, value, note, color = "teal" }) {
+  const colors = {
+    teal: {
+      bg: "bg-teal-50",
+      border: "border-teal-500",
+      text: "text-teal-700",
+    },
+    blue: {
+      bg: "bg-blue-50",
+      border: "border-blue-500",
+      text: "text-blue-700",
+    },
+    amber: {
+      bg: "bg-amber-50",
+      border: "border-amber-500",
+      text: "text-amber-700",
+    },
+    emerald: {
+      bg: "bg-emerald-50",
+      border: "border-emerald-500",
+      text: "text-emerald-700",
+    },
+  };
+
+  const style = colors[color];
+
+  return (
+    <div
+      className={`${style.bg} border border-slate-200 border-l-4 ${style.border} p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md`}
+    >
+      <p className="text-xs font-medium text-slate-500">{title}</p>
+
+      <h2 className={`mt-2 text-2xl font-semibold ${style.text}`}>{value}</h2>
+
+      <p className="mt-1 text-xs text-slate-400">{note}</p>
+    </div>
+  );
+}
+
+
+
 function PaymentRow({ name, room, amount, status, statusColor }) {
   const badgeColor =
     statusColor === "green"
-      ? "bg-green-100 text-green-600"
-      : "bg-red-100 text-red-600";
+      ? "bg-emerald-100 text-emerald-700"
+      : "bg-rose-100 text-rose-700";
 
   return (
-    <div className="grid grid-cols-4 items-center gap-3 py-3 text-sm border-b border-gray-100 last:border-none">
+    <div className="grid grid-cols-4 items-center border-t border-slate-200 px-4 py-3 text-sm transition hover:bg-teal-50/50">
       <div>
-        <p className="font-bold">{name}</p>
-        <p className="text-gray-500 text-xs">{room}</p>
+        <p className="text-sm font-semibold text-slate-900">{name}</p>
+        <p className="mt-1 text-xs text-slate-500">{room}</p>
       </div>
 
-      <p className="font-bold">{amount}</p>
+      <p className="text-sm font-semibold text-slate-800">{amount}</p>
 
       <span
-        className={`${badgeColor} px-3 py-1 rounded-full text-xs font-black text-center w-fit`}
+        className={`${badgeColor} w-fit px-3 py-1 text-[11px] font-semibold`}
       >
         {status}
       </span>
 
-      <button className="text-green-600 font-bold text-xs text-right">
+      <button className="text-right text-xs font-semibold text-teal-700 hover:underline">
         Detail
       </button>
     </div>

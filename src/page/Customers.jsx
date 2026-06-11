@@ -4,59 +4,111 @@ import PageHeader from "../components/PageHeader";
 export default function Customers({ goTo }) {
   return (
     <MainLayout role="admin" active="manage-tenant" goTo={goTo}>
-      <PageHeader
-        title="Kelola Penghuni"
-        rightContent={<p className="font-bold text-sm">Mei 2025</p>}
-      />
+      <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
+        <div className="relative overflow-hidden border border-[#A7D9CF] bg-gradient-to-r from-[#BFEAE2] via-[#A6DED5] to-[#8FD4C8] p-7 shadow-sm">
+          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20"></div>
+          <div className="absolute right-10 bottom-0 h-40 w-40 rounded-full bg-white/15"></div>
 
-      <div className="flex justify-between items-center mb-7">
-        <input
-          className="w-96 h-12 bg-gray-200 rounded-lg px-5 outline-none"
-          placeholder="Cari nama atau kamar..."
-        />
+          <div className="relative">
+            <PageHeader
+              title="Kelola Penghuni"
+              subtitle="Kelola data penghuni kos, kamar, nomor HP, dan status pembayaran."
+              rightContent={
+                <div className="border border-[#A7D9CF] bg-white px-4 py-2 text-xs font-semibold text-teal-700 shadow-sm">
+                  {new Date().toLocaleDateString("id-ID", {
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </div>
+              }
+            />
+          </div>
+        </div>
 
-        <button className="bg-gray-300 px-5 py-3 rounded-full font-bold">
-          + Tambah Penghuni
-        </button>
-      </div>
-      <div className="bg-white border-2 border-pink-300 p-4">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="bg-[#f0f0f0] text-left">
-              <th className="p-4">No</th>
-              <th className="p-4">Nama</th>
-              <th className="p-4">No.Kamar</th>
-              <th className="p-4">No.HP</th>
-              <th className="p-4">Status Pembayaran</th>
-              <th className="p-4">Aksi</th>
-            </tr>
-          </thead>
+        <div className="border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="flex items-center justify-between gap-4">
+            <div className="w-96">
+              <input
+                className="h-11 w-full border border-slate-200 bg-slate-50 px-4 text-sm outline-none transition focus:border-teal-500 focus:bg-white"
+                placeholder="Cari nama atau kamar..."
+              />
+            </div>
 
-          <tbody>
-            <TenantRow no="1" name="Dinda Amelia" />
-            <TenantRow no="2" name="Riska Amelia" />
-            <TenantRow no="3" name="Dinda Amelia" />
-          </tbody>
-        </table>
+            <button className="bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-5 py-3 text-xs font-semibold text-white shadow-sm transition hover:opacity-90">
+              + Tambah Penghuni
+            </button>
+          </div>
+        </div>
+
+        <div className="border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="mb-5">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-teal-700">
+              Data Penghuni
+            </p>
+            <h3 className="mt-1 text-lg font-semibold text-slate-900">
+              Daftar Penghuni Kos
+            </h3>
+            <p className="mt-1 text-xs text-slate-500">
+              Menampilkan data penghuni yang terdaftar di kos.
+            </p>
+          </div>
+
+          <div className="overflow-hidden border border-slate-200">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-teal-100 bg-teal-50 text-left text-[11px] font-semibold uppercase tracking-wide text-teal-700">
+                  <th className="px-4 py-3">No</th>
+                  <th className="px-4 py-3">Nama</th>
+                  <th className="px-4 py-3">No. Kamar</th>
+                  <th className="px-4 py-3">No. HP</th>
+                  <th className="px-4 py-3">Status Pembayaran</th>
+                  <th className="px-4 py-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <TenantRow no="1" name="Dinda Amelia" />
+                <TenantRow no="2" name="Riska Amelia" />
+                <TenantRow no="3" name="Dinda Amelia" />
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </MainLayout>
   );
 }
+
 function TenantRow({ no, name }) {
   return (
-    <tr className="border-b border-gray-100">
-      <td className="p-4">{no}</td>
-      <td className="p-4">{name}</td>
-      <td className="p-4">A-001</td>
-      <td className="p-4">0812345678</td>
-      <td className="p-4">
-        <span className="bg-green-100 text-green-600 rounded-full px-3 py-1 font-black">
+    <tr className="border-b border-slate-200 transition last:border-none hover:bg-teal-50/50">
+      <td className="px-4 py-4 text-sm text-slate-600">{no}</td>
+
+      <td className="px-4 py-4">
+        <p className="text-sm font-semibold text-slate-900">{name}</p>
+        <p className="mt-1 text-xs text-slate-500">Penghuni aktif</p>
+      </td>
+
+      <td className="px-4 py-4 text-sm font-semibold text-slate-800">
+        A-001
+      </td>
+
+      <td className="px-4 py-4 text-sm text-slate-600">0812345678</td>
+
+      <td className="px-4 py-4">
+        <span className="bg-emerald-100 px-3 py-1 text-[11px] font-semibold text-emerald-700">
           Lunas
         </span>
       </td>
-      <td className="p-4">
-        <button className="mr-2">✏️</button>
-        <button>🗑️</button>
+
+      <td className="px-4 py-4 text-right">
+        <button className="mr-2 border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
+          Edit
+        </button>
+
+        <button className="border border-rose-100 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100">
+          Hapus
+        </button>
       </td>
     </tr>
   );

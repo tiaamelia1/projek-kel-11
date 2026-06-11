@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import Loading from "./components/Loading";
+import { Routes, Route } from "react-router-dom";
+
 import Dashboard from "./page/Dashboard";
 import Rooms from "./page/Rooms";
 import RoomDetail from "./page/RoomDetail";
@@ -11,54 +11,37 @@ import FinanceReport from "./page/FinanceReport";
 import Customers from "./page/Customers";
 import ErrorPage from "./page/ErrorPage";
 import NotFound from "./page/NotFound";
+import GuestDashboard from "./page/GuestDashboard";
+import ManageRoom from "./page/ManageRoom";
 
 import Login from "./page/auth/Login";
 import Register from "./page/auth/Register";
 import Forgot from "./page/auth/Forgot";
 
 export default function App() {
-  const [page, setPage] = useState("login");
-  const [loading, setLoading] = useState(true);
-
-  const goTo = (target) => {
-    setLoading(true);
-
-    setTimeout(() => {
-      setPage(target);
-      setLoading(false);
-      window.scrollTo(0, 0);
-    }, 300);
-  };
-
-  useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  }, []);
-
-  if (loading) {
-    return <Loading />;
-  }
-
   return (
-    <>
-      {page === "login" && <Login goTo={goTo} />}
-      {page === "register" && <Register goTo={goTo} />}
-      {page === "forgot" && <Forgot goTo={goTo} />}
+    <Routes>
+      <Route path="/" element={<GuestDashboard />} />
 
-      {page === "dashboard" && <Dashboard goTo={goTo} />}
-      {page === "rooms" && <Rooms goTo={goTo} />}
-      {page === "room-detail" && <RoomDetail goTo={goTo} />}
-      {page === "payment" && <Payment goTo={goTo} />}
-      {page === "damage-report" && <DamageReport goTo={goTo} />}
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot" element={<Forgot />} />
 
-      {page === "admin-dashboard" && <AdminDashboard goTo={goTo} />}
-      {page === "manage-tenant" && <ManageTenant goTo={goTo} />}
-      {page === "customers" && <Customers goTo={goTo} />}
-      {page === "finance-report" && <FinanceReport goTo={goTo} />}
+      <Route path="/login" element={<Login />} />
 
-      {page === "error" && <ErrorPage goTo={goTo} />}
-      {page === "not-found" && <NotFound goTo={goTo} />}
-    </>
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/rooms" element={<Rooms />} />
+      <Route path="/room-detail" element={<RoomDetail />} />
+      <Route path="/payment" element={<Payment />} />
+      <Route path="/damage-report" element={<DamageReport />} />
+
+      <Route path="/admin-dashboard" element={<AdminDashboard />} />
+      <Route path="/manage-tenant" element={<ManageTenant />} />
+      <Route path="/manage-room" element={<ManageRoom />} />
+      <Route path="/customers" element={<Customers />} />
+      <Route path="/finance-report" element={<FinanceReport />} />
+
+      <Route path="/error" element={<ErrorPage />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }

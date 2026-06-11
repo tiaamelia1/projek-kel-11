@@ -1,6 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import AuthLayout from "../../layouts/AuthLayout";
 
-export default function Login({ goTo }) {
+export default function Login() {
+  const navigate = useNavigate();
+
   return (
     <AuthLayout>
       <section className="w-full max-w-xl p-10">
@@ -17,7 +20,7 @@ export default function Login({ goTo }) {
             <label className="font-black text-xl">Password</label>
 
             <button
-              onClick={() => goTo("forgot")}
+              onClick={() => navigate("/forgot")}
               className="text-[#8735a6] font-bold text-sm"
             >
               Lupa Password?
@@ -32,16 +35,16 @@ export default function Login({ goTo }) {
         </div>
 
         <button
-          onClick={() => goTo("dashboard")}
+          onClick={() => navigate("/dashboard")}
           className="w-full h-14 bg-[#8735a6] text-white rounded-xl font-black mt-10"
         >
-          Login
+          Login sebagai Penghuni
         </button>
 
         <p className="text-center mt-6 text-gray-400">
           Belum punya akun?{" "}
           <button
-            onClick={() => goTo("register")}
+            onClick={() => navigate("/register")}
             className="text-[#8735a6] font-black"
           >
             Daftar Akun
@@ -49,7 +52,7 @@ export default function Login({ goTo }) {
         </p>
 
         <button
-          onClick={() => goTo("admin-dashboard")}
+          onClick={() => navigate("/admin-dashboard")}
           className="w-full h-12 border border-[#8735a6] text-[#8735a6] rounded-xl font-black mt-4"
         >
           Masuk sebagai Admin

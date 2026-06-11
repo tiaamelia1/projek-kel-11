@@ -1,13 +1,13 @@
 import Sidebar from "../components/Sidebar";
 
-export default function MainLayout({ children, goTo, active, role = "user" }) {
+export default function MainLayout({ children, role = "user", goTo }) {
   return (
-    <main className="min-h-screen bg-[#f8f4f4] grid grid-cols-[230px_1fr]">
-      <Sidebar goTo={goTo} active={active} role={role} />
+    <div className="min-h-screen bg-[#f8f4f7]">
+      <Sidebar role={role} goTo={goTo} />
 
-      <section className="px-10 py-8">
+      <main className="ml-[18rem] min-h-screen px-12 py-8 overflow-x-hidden">
         {children}
-      </section>
-    </main>
+      </main>
+    </div>
   );
 }

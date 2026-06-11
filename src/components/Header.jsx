@@ -1,38 +1,34 @@
-export default function Header({ goTo }) {
+import { useNavigate } from "react-router-dom";
+
+export default function Header() {
+  const navigate = useNavigate();
+
   return (
-    <header className="w-full bg-[#f8f4f4]">
-      <div className="w-[92%] max-w-6xl mx-auto h-20 flex items-center justify-between">
+    <header className="flex items-center justify-between px-16 py-5 bg-white">
+      <h2 className="font-bold text-xl">● KosKita</h2>
+
+      <nav className="flex gap-8 font-semibold">
+        <button onClick={() => navigate("/")}>Beranda</button>
+        <button onClick={() => navigate("/rooms")}>Kamar</button>
+        <button>Fasilitas</button>
+        <button>Tentang</button>
+        <button>Kontak</button>
+      </nav>
+
+      <div className="flex gap-3">
         <button
-          onClick={() => goTo("home")}
-          className="flex items-center gap-2 font-black"
+          onClick={() => navigate("/login")}
+          className="border border-purple-600 text-purple-700 px-6 py-2 rounded-xl font-semibold"
         >
-          <div className="w-4 h-4 bg-black rounded-full"></div>
-          <span>KosKita</span>
+          Login
         </button>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm font-bold">
-          <button onClick={() => goTo("home")}>Beranda</button>
-          <button onClick={() => goTo("rooms")}>Kamar</button>
-          <button>Fasilitas</button>
-          <button>Tentang</button>
-          <button>Kontak</button>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => goTo("login")}
-            className="px-5 py-2 rounded-xl border border-[#8735a6] text-[#8735a6] font-bold"
-          >
-            Login
-          </button>
-
-          <button
-            onClick={() => goTo("register")}
-            className="px-5 py-2 rounded-xl bg-[#8735a6] text-white font-bold"
-          >
-            Daftar
-          </button>
-        </div>
+        <button
+          onClick={() => navigate("/register")}
+          className="bg-purple-700 text-white px-6 py-2 rounded-xl font-semibold"
+        >
+          Daftar
+        </button>
       </div>
     </header>
   );
