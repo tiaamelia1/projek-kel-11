@@ -1,6 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import Header from "../components/Header";
-import RoomCard from "../components/RoomCard";
 
 export default function GuestDashboard() {
   const navigate = useNavigate();
@@ -30,57 +28,99 @@ export default function GuestDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
+    <div className="min-h-screen bg-[#F8FAFC]">
+      <section className="px-8 py-8">
+        <div className="relative overflow-hidden border border-[#A7D9CF] bg-gradient-to-r from-[#BFEAE2] via-[#A6DED5] to-[#8FD4C8] p-7 shadow-sm">
+          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20"></div>
+          <div className="absolute right-10 bottom-0 h-40 w-40 rounded-full bg-white/15"></div>
 
-      <section className="px-8 py-10 bg-blue-600 text-white">
-        <h1 className="text-3xl font-bold mb-3">
-          Selamat Datang di SiMaKos
-        </h1>
-        <p className="mb-5">
-          Cari kamar kos, lihat detail fasilitas, dan lakukan pemesanan kamar.
-        </p>
+          <div className="relative flex items-center justify-between">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-teal-800">
+                SiMaKos Guest
+              </p>
 
-        <button
-          onClick={() => navigate("/rooms")}
-          className="bg-white text-blue-600 px-5 py-2 rounded-lg font-semibold"
-        >
-          Lihat Kamar
-        </button>
+              <h1 className="mt-2 text-3xl font-bold text-slate-900">
+                Selamat Datang di SiMaKos
+              </h1>
+
+              <p className="mt-2 text-sm text-slate-600">
+                Cari kamar kos, lihat detail fasilitas, dan lakukan pemesanan
+                kamar dengan mudah.
+              </p>
+            </div>
+
+            
+          </div>
+        </div>
       </section>
 
-      <section className="px-8 py-8">
-        <h2 className="text-2xl font-bold mb-5">Daftar Kamar Tersedia</h2>
+      <section className="px-8 pb-8">
+        <div className="mb-5 flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-teal-700">
+              Kamar Kos
+            </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <h2 className="mt-1 text-lg font-semibold text-slate-900">
+              Daftar Kamar Tersedia
+            </h2>
+
+            <p className="mt-1 text-xs text-slate-500">
+              Pilih kamar sesuai kebutuhan dan lihat detail sebelum memesan.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {rooms.map((room) => (
             <div
               key={room.id}
-              className="bg-white rounded-xl shadow p-5 border"
+              className="border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-teal-400 hover:shadow-md"
             >
-              <div className="h-36 bg-blue-100 rounded-lg mb-4 flex items-center justify-center text-5xl">
+              <div className="mb-4 flex h-40 items-center justify-center border border-teal-100 bg-teal-50 text-6xl">
                 🏠
               </div>
 
-              <h3 className="text-xl font-bold">{room.name}</h3>
-              <p className="text-gray-600">{room.facility}</p>
-              <p className="font-semibold mt-2">{room.price} / bulan</p>
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="text-base font-semibold text-slate-900">
+                    {room.name}
+                  </h3>
 
-              <span
-                className={`inline-block mt-3 px-3 py-1 rounded-full text-sm ${
-                  room.status === "Kosong"
-                    ? "bg-green-100 text-green-700"
-                    : "bg-red-100 text-red-700"
-                }`}
-              >
-                {room.status}
-              </span>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                    {room.facility}
+                  </p>
+                </div>
+
+                <span
+                  className={`px-3 py-1 text-[11px] font-semibold ${
+                    room.status === "Kosong"
+                      ? "bg-emerald-100 text-emerald-700"
+                      : "bg-rose-100 text-rose-700"
+                  }`}
+                >
+                  {room.status}
+                </span>
+              </div>
+
+              <div className="mt-4 border-t border-slate-100 pt-4">
+                <p className="text-xs text-slate-500">Harga sewa</p>
+
+                <p className="mt-1 text-xl font-bold text-teal-700">
+                  {room.price}
+                  <span className="text-xs font-medium text-slate-500">
+                    {" "}
+                    / bulan
+                  </span>
+                </p>
+              </div>
 
               <button
                 onClick={() => navigate(`/room-detail/${room.id}`)}
-                className="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg"
+                className="mt-5 w-full bg-gradient-to-r from-[#0F766E] to-[#14B8A6] py-3 text-xs font-semibold text-white shadow-sm hover:opacity-90"
               >
-                Detail / Pesan
+                Detail
               </button>
             </div>
           ))}

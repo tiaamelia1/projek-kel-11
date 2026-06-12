@@ -7,92 +7,141 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
+import PageHeader from "../components/PageHeader";
 
 export default function DamageReport() {
   return (
     <MainLayout role="user">
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-3xl font-black">Laporan Kerusakan</h1>
-          <p className="text-gray-500">Laporkan kerusakan fasilitas kos</p>
-        </div>
+      <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
+        <div className="relative overflow-hidden border border-[#A7D9CF] bg-gradient-to-r from-[#BFEAE2] via-[#A6DED5] to-[#8FD4C8] p-7 shadow-sm">
+          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20"></div>
+          <div className="absolute right-10 bottom-0 h-40 w-40 rounded-full bg-white/15"></div>
 
-        <button className="relative bg-white p-3 rounded-2xl shadow-md">
-          <Bell size={22} />
-          <span className="absolute -top-1 -right-1 bg-red-500 w-3 h-3 rounded-full" />
-        </button>
-      </div>
+          <div className="relative">
+            <PageHeader
+              title="Laporan Kerusakan"
+              subtitle="Laporkan kerusakan fasilitas kos agar segera ditindaklanjuti."
+              rightContent={
+                <button className="relative border border-[#A7D9CF] bg-white p-3 text-slate-700 shadow-sm transition hover:bg-teal-50">
+                  <Bell size={20} />
+                  <span className="absolute -right-1 -top-1 h-3 w-3 bg-rose-500" />
+                </button>
+              }
+            />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#8735a6] via-orange-500 to-orange-300 rounded-[32px] p-8 text-white shadow-xl mb-8">
-        <div className="absolute right-8 top-6 text-8xl opacity-20">🛠️</div>
+            <div className="mt-6 border border-amber-100 bg-white/80 p-6 shadow-sm">
+              <div className="flex items-start justify-between gap-5">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-amber-700">
+                    Status Laporan
+                  </p>
 
-        <p className="font-semibold text-orange-100">Status Laporan</p>
-        <h1 className="text-5xl font-black mt-2">1 Aktif</h1>
-        <p className="text-orange-100 mt-2">
-          Laporan kerusakan sedang diproses oleh pemilik kos
-        </p>
+                  <h1 className="mt-2 text-4xl font-bold text-slate-900">
+                    1 Aktif
+                  </h1>
 
-        <div className="mt-6 inline-flex items-center gap-2 bg-white/20 px-5 py-2 rounded-full font-bold">
-          <Clock size={18} />
-          Sedang Diproses
-        </div>
-      </section>
+                  <p className="mt-2 text-sm text-slate-600">
+                    Laporan kerusakan sedang diproses oleh pemilik kos.
+                  </p>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border border-purple-100">
-          <h2 className="text-xl font-black mb-5">Buat Laporan Baru</h2>
+                  <span className="mt-5 inline-flex items-center gap-2 border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-700">
+                    <Clock size={16} />
+                    Sedang Diproses
+                  </span>
+                </div>
 
-          <label className="font-bold block mb-2">Kategori Kerusakan</label>
-          <select className="w-full h-14 rounded-2xl border border-gray-300 px-4 bg-gray-50 mb-5 outline-none">
-            <option>Pilih Kategori</option>
-            <option>AC</option>
-            <option>Kran Air</option>
-            <option>Listrik</option>
-            <option>Kamar Mandi</option>
-            <option>Lainnya</option>
-          </select>
-
-          <label className="font-bold block mb-2">Deskripsi</label>
-          <textarea
-            className="w-full h-32 rounded-2xl border border-gray-300 px-4 py-3 bg-gray-50 resize-none mb-5 outline-none"
-            placeholder="Contoh: AC kamar tidak dingin sejak kemarin malam..."
-          />
-
-          <label className="font-bold block mb-2">Upload Foto</label>
-          <div className="h-44 bg-gradient-to-br from-orange-50 to-purple-50 border-2 border-dashed border-orange-300 rounded-3xl grid place-items-center mb-5 text-[#8735a6]">
-            <div className="text-center font-black">
-              <Camera className="mx-auto mb-2" size={32} />
-              Klik untuk upload foto
-              <p className="text-xs text-gray-400 font-semibold mt-1">
-                JPG, PNG, maksimal 2MB
-              </p>
+                <div className="text-6xl opacity-80">🛠️</div>
+              </div>
             </div>
           </div>
-
-          <button className="w-full bg-gradient-to-r from-[#8735a6] to-orange-500 hover:opacity-90 text-white py-4 rounded-2xl font-black flex items-center justify-center gap-2 shadow-lg">
-            <Send size={20} />
-            Kirim Laporan
-          </button>
         </div>
 
-        <div className="bg-white rounded-[30px] p-6 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border border-orange-100">
-          <h2 className="text-xl font-black mb-5">Riwayat Laporan</h2>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-5">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-teal-700">
+                Form Laporan
+              </p>
 
-          <ReportCard
-            icon={<AlertTriangle />}
-            color="orange"
-            title="AC Tidak Dingin"
-            status="Sedang Diproses"
-            date="12 Mei 2025"
-          />
+              <h2 className="mt-1 text-lg font-semibold text-slate-900">
+                Buat Laporan Baru
+              </h2>
 
-          <ReportCard
-            icon={<CheckCircle />}
-            color="green"
-            title="Kran Air Bocor"
-            status="Selesai"
-            date="05 Mei 2025"
-          />
+              <p className="mt-1 text-xs text-slate-500">
+                Isi detail kerusakan agar pemilik kos dapat segera memproses.
+              </p>
+            </div>
+
+            <label className="mb-2 block text-sm font-semibold text-slate-700">
+              Kategori Kerusakan
+            </label>
+            <select className="mb-5 h-11 w-full border border-slate-200 bg-slate-50 px-4 text-sm outline-none transition focus:border-teal-500 focus:bg-white">
+              <option>Pilih Kategori</option>
+              <option>AC</option>
+              <option>Kran Air</option>
+              <option>Listrik</option>
+              <option>Kamar Mandi</option>
+              <option>Lainnya</option>
+            </select>
+
+            <label className="mb-2 block text-sm font-semibold text-slate-700">
+              Deskripsi
+            </label>
+            <textarea
+              className="mb-5 h-32 w-full resize-none border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:bg-white"
+              placeholder="Contoh: AC kamar tidak dingin sejak kemarin malam..."
+            />
+
+            <label className="mb-2 block text-sm font-semibold text-slate-700">
+              Upload Foto
+            </label>
+            <div className="mb-5 grid h-44 place-items-center border-2 border-dashed border-teal-200 bg-teal-50 text-teal-700">
+              <div className="text-center font-semibold">
+                <Camera className="mx-auto mb-2" size={30} />
+                Klik untuk upload foto
+                <p className="mt-1 text-xs font-medium text-slate-400">
+                  JPG, PNG, maksimal 2MB
+                </p>
+              </div>
+            </div>
+
+            <button className="flex w-full items-center justify-center gap-2 bg-gradient-to-r from-[#0F766E] to-[#14B8A6] py-3 text-xs font-semibold text-white shadow-sm transition hover:opacity-90">
+              <Send size={18} />
+              Kirim Laporan
+            </button>
+          </div>
+
+          <div className="border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mb-5">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-teal-700">
+                Riwayat
+              </p>
+
+              <h2 className="mt-1 text-lg font-semibold text-slate-900">
+                Riwayat Laporan
+              </h2>
+
+              <p className="mt-1 text-xs text-slate-500">
+                Daftar laporan kerusakan yang pernah kamu kirim.
+              </p>
+            </div>
+
+            <ReportCard
+              icon={<AlertTriangle />}
+              color="orange"
+              title="AC Tidak Dingin"
+              status="Sedang Diproses"
+              date="12 Mei 2025"
+            />
+
+            <ReportCard
+              icon={<CheckCircle />}
+              color="green"
+              title="Kran Air Bocor"
+              status="Selesai"
+              date="05 Mei 2025"
+            />
+          </div>
         </div>
       </div>
     </MainLayout>
@@ -101,28 +150,28 @@ export default function DamageReport() {
 
 function ReportCard({ icon, color, title, status, date }) {
   const colors = {
-    orange: "bg-orange-100 text-orange-600 border-orange-200",
-    green: "bg-green-100 text-green-600 border-green-200",
+    orange: {
+      box: "bg-amber-50 text-amber-700 border-amber-200",
+      text: "text-amber-700",
+    },
+    green: {
+      box: "bg-emerald-50 text-emerald-700 border-emerald-200",
+      text: "text-emerald-700",
+    },
   };
 
+  const style = colors[color];
+
   return (
-    <div className="flex items-center gap-4 bg-gray-50 rounded-3xl p-5 mb-4 border border-gray-100 hover:shadow-md transition">
-      <div className={`${colors[color]} p-3 rounded-2xl border`}>
-        {icon}
-      </div>
+    <div className="mb-4 flex items-center gap-4 border border-slate-200 bg-slate-50 p-5 transition hover:border-teal-200 hover:bg-teal-50/40">
+      <div className={`${style.box} border p-3`}>{icon}</div>
 
       <div>
-        <h3 className="font-black">{title}</h3>
-        <p
-          className={
-            color === "green"
-              ? "text-green-600 font-bold"
-              : "text-orange-600 font-bold"
-          }
-        >
+        <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
+        <p className={`mt-1 text-xs font-semibold ${style.text}`}>
           {status}
         </p>
-        <small className="text-gray-400">{date}</small>
+        <small className="text-xs text-slate-400">{date}</small>
       </div>
     </div>
   );

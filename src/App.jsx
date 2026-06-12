@@ -30,7 +30,7 @@ export default function App() {
 
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/rooms" element={<Rooms />} />
-      <Route path="/room-detail" element={<RoomDetail />} />
+      <Route path="/room-detail/:id" element={<RoomDetail />} />
       <Route path="/payment" element={<Payment />} />
       <Route path="/damage-report" element={<DamageReport />} />
 

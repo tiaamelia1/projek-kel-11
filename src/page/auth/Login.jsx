@@ -6,22 +6,41 @@ export default function Login() {
 
   return (
     <AuthLayout>
-      <section className="w-full max-w-xl p-10">
-        <h1 className="text-3xl font-black mb-2">Login Akun</h1>
-        <p className="text-gray-400 mb-8">Email atau username</p>
+      <section className="w-full max-w-md bg-white p-8 shadow-xl">
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center bg-gradient-to-r from-[#0F766E] to-[#14B8A6] text-2xl font-black text-white">
+            K
+          </div>
 
-        <input
-          className="w-full h-14 rounded-xl border border-gray-400 px-6 bg-white outline-none"
-          placeholder="Masukkan Email atau username"
-        />
+          <h1 className="text-3xl font-bold text-slate-900">
+            Selamat Datang
+          </h1>
 
-        <div className="mt-6">
-          <div className="flex justify-between items-center mb-3">
-            <label className="font-black text-xl">Password</label>
+          <p className="mt-2 text-sm text-slate-500">
+            Login untuk mengakses akun SiMaKos
+          </p>
+        </div>
+
+        <div className="mb-5">
+          <label className="mb-2 block text-sm font-semibold text-slate-700">
+            Email atau Username
+          </label>
+
+          <input
+            className="h-12 w-full border border-slate-200 bg-slate-50 px-4 text-sm outline-none focus:border-teal-500 focus:bg-white"
+            placeholder="Masukkan email atau username"
+          />
+        </div>
+
+        <div className="mb-6">
+          <div className="mb-2 flex items-center justify-between">
+            <label className="text-sm font-semibold text-slate-700">
+              Password
+            </label>
 
             <button
               onClick={() => navigate("/forgot")}
-              className="text-[#8735a6] font-bold text-sm"
+              className="text-xs font-medium text-teal-700 hover:text-teal-800"
             >
               Lupa Password?
             </button>
@@ -29,34 +48,36 @@ export default function Login() {
 
           <input
             type="password"
-            className="w-full h-14 rounded-xl border border-gray-400 px-6 bg-white outline-none"
-            placeholder="Masukkan Password"
+            className="h-12 w-full border border-slate-200 bg-slate-50 px-4 text-sm outline-none focus:border-teal-500 focus:bg-white"
+            placeholder="Masukkan password"
           />
         </div>
 
         <button
           onClick={() => navigate("/dashboard")}
-          className="w-full h-14 bg-[#8735a6] text-white rounded-xl font-black mt-10"
+          className="w-full bg-gradient-to-r from-[#0F766E] to-[#14B8A6] py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
         >
           Login sebagai Penghuni
         </button>
 
-        <p className="text-center mt-6 text-gray-400">
-          Belum punya akun?{" "}
-          <button
-            onClick={() => navigate("/register")}
-            className="text-[#8735a6] font-black"
-          >
-            Daftar Akun
-          </button>
-        </p>
-
         <button
           onClick={() => navigate("/admin-dashboard")}
-          className="w-full h-12 border border-[#8735a6] text-[#8735a6] rounded-xl font-black mt-4"
+          className="mt-3 w-full border border-teal-200 bg-teal-50 py-3 text-sm font-semibold text-teal-700 transition hover:bg-teal-100"
         >
           Masuk sebagai Admin
         </button>
+
+        <div className="mt-6 border-t border-slate-100 pt-6 text-center">
+          <p className="text-sm text-slate-500">
+            Belum punya akun?
+            <button
+              onClick={() => navigate("/register")}
+              className="ml-1 font-semibold text-teal-700"
+            >
+              Daftar Sekarang
+            </button>
+          </p>
+        </div>
       </section>
     </AuthLayout>
   );
