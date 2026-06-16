@@ -1,8 +1,15 @@
-export default function NotFound({ goTo }) {
+import { useNavigate } from "react-router-dom";
+
+export default function NotFound() {
+  const navigate = useNavigate();
+
+  const handleBack = () => {
+    navigate(-1);
+  };
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#F0FDFA] via-[#ECFEFF] to-[#F8FAFC] px-6">
       <section className="relative w-full max-w-xl overflow-hidden bg-white p-10 shadow-xl">
-        
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-teal-100 opacity-50"></div>
         <div className="absolute -left-10 -bottom-10 h-32 w-32 rounded-full bg-cyan-100 opacity-50"></div>
 
@@ -25,10 +32,10 @@ export default function NotFound({ goTo }) {
           </p>
 
           <button
-            onClick={() => goTo("home")}
+            onClick={handleBack}
             className="bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-8 py-3 text-sm font-semibold text-white shadow-lg transition hover:scale-105"
           >
-            Kembali ke Beranda
+            Kembali 
           </button>
         </div>
       </section>

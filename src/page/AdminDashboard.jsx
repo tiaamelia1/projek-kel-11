@@ -1,9 +1,29 @@
 import MainLayout from "../layouts/MainLayout";
 import PageHeader from "../components/PageHeader";
+import { useEffect, useState } from "react";
+import Loading from "../components/Loading";
 
 export default function AdminDashboard({ goTo }) {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <Loading
+        title="Memuat Dashboard"
+        subtitle="Sedang menyiapkan informasi kamar dan pembayaran."
+      />
+    );
+  }
   return (
-    <MainLayout role="admin" active="admin-dashboard" goTo={goTo}>
+    
       <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
         <div className="relative overflow-hidden border border-[#BFE6DE] bg-gradient-to-r from-[#CDEEE7] via-[#B7E7DE] to-[#9EDFD4] p-7 shadow-sm">
           <div className="relative">
@@ -178,7 +198,7 @@ export default function AdminDashboard({ goTo }) {
           </div>
         </div>
       </div>
-    </MainLayout>
+   
   );
 }
 

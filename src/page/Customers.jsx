@@ -1,9 +1,29 @@
 import MainLayout from "../layouts/MainLayout";
 import PageHeader from "../components/PageHeader";
+import { useEffect, useState } from "react";
+import Loading from "../components/Loading";
 
 export default function Customers({ goTo }) {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <Loading
+        title="Memuat Dashboard"
+        subtitle="Sedang menyiapkan informasi kamar dan pembayaran."
+      />
+    );
+  }
   return (
-    <MainLayout role="admin" active="manage-tenant" goTo={goTo}>
+    
       <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
         <div className="relative overflow-hidden border border-[#A7D9CF] bg-gradient-to-r from-[#BFEAE2] via-[#A6DED5] to-[#8FD4C8] p-7 shadow-sm">
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20"></div>
@@ -13,14 +33,6 @@ export default function Customers({ goTo }) {
             <PageHeader
               title="Kelola Penghuni"
               subtitle="Kelola data penghuni kos, kamar, nomor HP, dan status pembayaran."
-              rightContent={
-                <div className="border border-[#A7D9CF] bg-white px-4 py-2 text-xs font-semibold text-teal-700 shadow-sm">
-                  {new Date().toLocaleDateString("id-ID", {
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </div>
-              }
             />
           </div>
         </div>
@@ -75,7 +87,6 @@ export default function Customers({ goTo }) {
           </div>
         </div>
       </div>
-    </MainLayout>
   );
 }
 
@@ -89,9 +100,7 @@ function TenantRow({ no, name }) {
         <p className="mt-1 text-xs text-slate-500">Penghuni aktif</p>
       </td>
 
-      <td className="px-4 py-4 text-sm font-semibold text-slate-800">
-        A-001
-      </td>
+      <td className="px-4 py-4 text-sm font-semibold text-slate-800">A-001</td>
 
       <td className="px-4 py-4 text-sm text-slate-600">0812345678</td>
 

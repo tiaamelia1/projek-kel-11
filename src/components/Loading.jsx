@@ -1,14 +1,11 @@
-export default function Loading() {
+export default function Loading({ text = "Loading..." }) {
   return (
-    <main className="min-h-screen bg-[#f8f4f4] flex items-center justify-center">
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-14 h-14 border-4 border-gray-300 border-t-[#8735a6] rounded-full animate-spin"></div>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-white">
+      <div className="h-12 w-12 animate-spin rounded-full border-4 border-emerald-100 border-t-emerald-400"></div>
 
-        <div className="text-center">
-          <h1 className="text-xl font-black text-[#8735a6]">KosKita</h1>
-          <p className="text-sm text-gray-500 mt-1">Memuat halaman...</p>
-        </div>
-      </div>
-    </main>
+      <p className="mt-4 text-sm font-semibold text-emerald-400">
+        {text}
+      </p>
+    </div>
   );
 }

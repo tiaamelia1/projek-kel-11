@@ -8,10 +8,30 @@ import {
 } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
 import PageHeader from "../components/PageHeader";
+import { useEffect, useState } from "react";
+import Loading from "../components/Loading";
 
 export default function DamageReport() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <Loading
+        title="Memuat Dashboard"
+        subtitle="Sedang menyiapkan informasi kamar dan pembayaran."
+      />
+    );
+  }
   return (
-    <MainLayout role="user">
+   
       <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
         <div className="relative overflow-hidden border border-[#A7D9CF] bg-gradient-to-r from-[#BFEAE2] via-[#A6DED5] to-[#8FD4C8] p-7 shadow-sm">
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20"></div>
@@ -21,12 +41,6 @@ export default function DamageReport() {
             <PageHeader
               title="Laporan Kerusakan"
               subtitle="Laporkan kerusakan fasilitas kos agar segera ditindaklanjuti."
-              rightContent={
-                <button className="relative border border-[#A7D9CF] bg-white p-3 text-slate-700 shadow-sm transition hover:bg-teal-50">
-                  <Bell size={20} />
-                  <span className="absolute -right-1 -top-1 h-3 w-3 bg-rose-500" />
-                </button>
-              }
             />
 
             <div className="mt-6 border border-amber-100 bg-white/80 p-6 shadow-sm">
@@ -144,7 +158,7 @@ export default function DamageReport() {
           </div>
         </div>
       </div>
-    </MainLayout>
+  
   );
 }
 
@@ -168,9 +182,7 @@ function ReportCard({ icon, color, title, status, date }) {
 
       <div>
         <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-        <p className={`mt-1 text-xs font-semibold ${style.text}`}>
-          {status}
-        </p>
+        <p className={`mt-1 text-xs font-semibold ${style.text}`}>{status}</p>
         <small className="text-xs text-slate-400">{date}</small>
       </div>
     </div>

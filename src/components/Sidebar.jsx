@@ -3,7 +3,6 @@ import {
   Bed,
   CreditCard,
   FileWarning,
-  Bell,
   User,
   LogOut,
   Users,
@@ -19,8 +18,6 @@ export default function Sidebar({ role = "user" }) {
     { path: "/dashboard", label: "Dashboard", icon: Home },
     { path: "/payment", label: "Pembayaran", icon: CreditCard },
     { path: "/damage-report", label: "Laporan Kerusakan", icon: FileWarning },
-    { path: "/notification", label: "Notifikasi", icon: Bell },
-    { path: "/profile", label: "Profile", icon: User },
   ];
 
   const adminMenus = [

@@ -1,9 +1,29 @@
 import MainLayout from "../layouts/MainLayout";
 import PageHeader from "../components/PageHeader";
+import { useEffect, useState } from "react";
+import Loading from "../components/Loading";
 
 export default function ManageRoom() {
+  const [loading, setLoading] = useState(true);
+  
+    useEffect(() => {
+      const timer = setTimeout(() => {
+        setLoading(false);
+      }, 500);
+  
+      return () => clearTimeout(timer);
+    }, []);
+  
+    if (loading) {
+      return (
+        <Loading
+          title="Memuat Dashboard"
+          subtitle="Sedang menyiapkan informasi kamar dan pembayaran."
+        />
+      );
+    }
   return (
-    <MainLayout role="admin">
+   
       <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
         <div className="relative overflow-hidden border border-[#A7D9CF] bg-gradient-to-r from-[#BFEAE2] via-[#A6DED5] to-[#8FD4C8] p-7 shadow-sm">
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20"></div>
@@ -14,14 +34,7 @@ export default function ManageRoom() {
             <PageHeader
               title="Kelola Kamar"
               subtitle="Kelola data kamar, harga sewa, dan status ketersediaan kamar."
-              rightContent={
-                <div className="border border-[#A7D9CF] bg-white px-4 py-2 text-xs font-semibold text-teal-700 shadow-sm">
-                  {new Date().toLocaleDateString("id-ID", {
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </div>
-              }
+              
             />
           </div>
         </div>
@@ -131,7 +144,7 @@ export default function ManageRoom() {
           </div>
         </div>
       </div>
-    </MainLayout>
+  
   );
 }
 

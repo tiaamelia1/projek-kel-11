@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import Loading from "../components/Loading";
 import {
   Bell,
   FileText,
@@ -10,9 +12,28 @@ import {
 import MainLayout from "../layouts/MainLayout";
 import PageHeader from "../components/PageHeader";
 
+
 export default function Payment() {
+  const [loading, setLoading] = useState(true);
+  
+    useEffect(() => {
+      const timer = setTimeout(() => {
+        setLoading(false);
+      }, 500);
+  
+      return () => clearTimeout(timer);
+    }, []);
+  
+    if (loading) {
+      return (
+        <Loading
+          title="Memuat Dashboard"
+          subtitle="Sedang menyiapkan informasi kamar dan pembayaran."
+        />
+      );
+    }
   return (
-    <MainLayout role="user">
+   
       <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
         <div className="relative overflow-hidden border border-[#A7D9CF] bg-gradient-to-r from-[#BFEAE2] via-[#A6DED5] to-[#8FD4C8] p-7 shadow-sm">
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20"></div>
@@ -22,12 +43,7 @@ export default function Payment() {
             <PageHeader
               title="Pembayaran"
               subtitle="Pantau tagihan dan upload bukti pembayaran kos."
-              rightContent={
-                <button className="relative border border-[#A7D9CF] bg-white p-3 text-slate-700 shadow-sm transition hover:bg-teal-50">
-                  <Bell size={20} />
-                  <span className="absolute -right-1 -top-1 h-3 w-3 bg-rose-500" />
-                </button>
-              }
+              
             />
 
             <div className="mt-6 border border-teal-100 bg-white/80 p-6 shadow-sm">
@@ -122,7 +138,7 @@ export default function Payment() {
           </div>
         </div>
       </div>
-    </MainLayout>
+    
   );
 }
 

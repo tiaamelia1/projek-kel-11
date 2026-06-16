@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   Bell,
   Home,
@@ -8,13 +9,33 @@ import {
   Snowflake,
   Bath,
   CheckCircle,
+  Wrench,
 } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
 import PageHeader from "../components/PageHeader";
+import Loading from "../components/Loading";
 
 export default function Dashboard() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <Loading
+        title="Memuat Dashboard"
+        subtitle="Sedang menyiapkan informasi kamar dan pembayaran."
+      />
+    );
+  }
   return (
-    <MainLayout role="user">
+   
       <div className="min-h-screen space-y-6 bg-[#F8FAFC]">
         <div className="relative overflow-hidden border border-[#A7D9CF] bg-gradient-to-r from-[#BFEAE2] via-[#A6DED5] to-[#8FD4C8] p-7 shadow-sm">
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/20"></div>
@@ -24,12 +45,7 @@ export default function Dashboard() {
             <PageHeader
               title="Dashboard Penghuni"
               subtitle="Halo, Dinda pantau kamar dan pembayaran kos kamu."
-              rightContent={
-                <button className="relative border border-[#A7D9CF] bg-white p-3 text-slate-700 shadow-sm transition hover:bg-teal-50">
-                  <Bell size={20} />
-                  <span className="absolute -right-1 -top-1 h-3 w-3 bg-rose-500"></span>
-                </button>
-              }
+              rightContent={<NotificationBell />}
             />
 
             <div className="mt-6 border border-teal-100 bg-white/80 p-6 shadow-sm">
@@ -84,9 +100,21 @@ export default function Dashboard() {
             </div>
 
             <Info icon={<Home />} label="Nomor Kamar" value="A-12" />
-            <Info icon={<CreditCard />} label="Harga Bulanan" value="Rp700.000" />
-            <Info icon={<CalendarDays />} label="Jatuh Tempo" value="5 Juni 2025" />
-            <Info icon={<AlertTriangle />} label="Laporan Terakhir" value="Kran bocor" />
+            <Info
+              icon={<CreditCard />}
+              label="Harga Bulanan"
+              value="Rp700.000"
+            />
+            <Info
+              icon={<CalendarDays />}
+              label="Jatuh Tempo"
+              value="5 Juni 2025"
+            />
+            <Info
+              icon={<AlertTriangle />}
+              label="Laporan Terakhir"
+              value="Kran bocor"
+            />
           </div>
 
           <div className="border border-slate-200 bg-white p-6 shadow-sm">
@@ -137,7 +165,7 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-    </MainLayout>
+   
   );
 }
 
@@ -180,6 +208,157 @@ function Info({ icon, label, value }) {
       </div>
 
       <b className="text-right text-sm font-semibold text-slate-900">{value}</b>
+    </div>
+  );
+}
+
+function NotificationBell() {
+  const [open, setOpen] = useState(false);
+
+  const notifications = [
+    {
+      id: 1,
+      title: "Pengingat Pembayaran Kos",
+      message:
+        "Pembayaran kos bulan ini jatuh tempo pada tanggal 5 Juni. Segera lakukan pembayaran agar tidak terlambat.",
+      time: "Hari ini",
+      type: "payment",
+      unread: true,
+    },
+    {
+      id: 2,
+      title: "Pembayaran Berhasil Diverifikasi",
+      message:
+        "Bukti pembayaran kamu sudah diterima dan diverifikasi oleh pemilik kos.",
+      time: "Kemarin",
+      type: "success",
+      unread: false,
+    },
+    {
+      id: 3,
+      title: "Laporan Kerusakan Diproses",
+      message:
+        "Laporan kerusakan yang kamu kirim sedang diproses oleh pemilik kos.",
+      time: "2 hari lalu",
+      type: "repair",
+      unread: false,
+    },
+    {
+      id: 4,
+      title: "Informasi Kos",
+      message:
+        "Harap menjaga kebersihan area kos dan mematikan listrik saat tidak digunakan.",
+      time: "3 hari lalu",
+      type: "warning",
+      unread: false,
+    },
+  ];
+
+  const unreadCount = notifications.filter((item) => item.unread).length;
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="relative border border-[#A7D9CF] bg-white p-3 text-slate-700 shadow-sm transition hover:bg-teal-50"
+      >
+        <Bell size={20} />
+
+        {unreadCount > 0 && (
+          <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center bg-rose-500 text-[10px] font-bold text-white">
+            {unreadCount}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div className="fixed right-12 top-24 z-[99999] w-[390px] overflow-hidden border border-slate-200 bg-white shadow-2xl">
+          <div className="border-b border-slate-100 bg-white p-4">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-base font-bold text-slate-900">
+                  Notifikasi
+                </h3>
+
+                <p className="mt-1 text-xs text-slate-500">
+                  Pemberitahuan pembayaran dan informasi kos.
+                </p>
+              </div>
+
+              <span className="bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
+                {unreadCount} Baru
+              </span>
+            </div>
+          </div>
+
+          <div className="max-h-[360px] overflow-y-auto bg-white">
+            {notifications.length > 0 ? (
+              notifications.map((item) => (
+                <NotificationItem key={item.id} item={item} />
+              ))
+            ) : (
+              <div className="p-6 text-center text-sm text-slate-500">
+                Belum ada notifikasi.
+              </div>
+            )}
+          </div>
+
+          <div className="border-t border-slate-100 bg-white p-3">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="w-full bg-teal-50 py-2 text-xs font-semibold text-teal-700 transition hover:bg-teal-100"
+            >
+              Tutup Notifikasi
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function NotificationItem({ item }) {
+  const getColor = () => {
+    if (item.type === "payment") {
+      return "border-l-4 border-amber-500 bg-amber-50/40";
+    }
+
+    if (item.type === "success") {
+      return "border-l-4 border-emerald-500 bg-emerald-50/40";
+    }
+
+    if (item.type === "repair") {
+      return "border-l-4 border-blue-500 bg-blue-50/40";
+    }
+
+    return "border-l-4 border-rose-500 bg-rose-50/40";
+  };
+
+  return (
+    <div
+      className={`border-b border-slate-100 p-4 transition hover:bg-teal-50/40 ${
+        item.unread ? "bg-teal-50/40" : "bg-white"
+      }`}
+    >
+      <div className={`${getColor()} p-4`}>
+        <div className="flex items-start justify-between gap-3">
+          <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
+
+          {item.unread && (
+            <span className="mt-1 h-2.5 w-2.5 bg-rose-500"></span>
+          )}
+        </div>
+
+        <p className="mt-2 text-xs leading-relaxed text-slate-500">
+          {item.message}
+        </p>
+
+        <p className="mt-3 text-[11px] font-semibold text-teal-700">
+          {item.time}
+        </p>
+      </div>
     </div>
   );
 }
