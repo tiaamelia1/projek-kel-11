@@ -20,6 +20,7 @@ import Forgot from "./page/auth/Forgot";
 import RoomDetail from "./page/RoomDetail";
 import NotFound from "./page/NotFound";
 
+
 export default function App() {
   return (
     <Routes>
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/admin-payment" element={<PembayaranMasuk />} />
         <Route path="/admin-damage-report" element={<AdminDamageReport />} />
         <Route path="/finance-report" element={<FinanceReport />} />
+        <Route path="/admin-payment" element={<PembayaranMasuk />} />
       </Route>
 
       {/* Not Found */}

@@ -3,13 +3,13 @@ import {
   Bed,
   CreditCard,
   FileWarning,
-  User,
   LogOut,
   Users,
   Wallet,
   BarChart3,
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { logoutUser } from "../services/simakosApi";
 
 export default function Sidebar({ role = "user" }) {
   const navigate = useNavigate();
@@ -34,6 +34,20 @@ export default function Sidebar({ role = "user" }) {
   ];
 
   const menus = role === "admin" ? adminMenus : userMenus;
+
+  async function handleLogout() {
+    try {
+      await logoutUser();
+
+      localStorage.removeItem("pending_room_id");
+
+      navigate("/", { replace: true });
+
+      window.location.reload();
+    } catch (error) {
+      alert("Logout gagal: " + error.message);
+    }
+  }
 
   return (
     <aside className="fixed left-0 top-0 z-50 flex h-screen w-72 flex-col border-r border-teal-100 bg-gradient-to-b from-[#EAF7F3] via-[#DDF3EE] to-[#CFEDE6] px-5 py-6 text-slate-800 shadow-xl">
@@ -77,12 +91,13 @@ export default function Sidebar({ role = "user" }) {
         <div className="mb-4 border border-teal-100 bg-white/70 p-4 shadow-sm">
           <p className="text-xs text-slate-500">Login sebagai</p>
           <h3 className="mt-1 text-sm font-bold text-slate-900">
-            {role === "admin" ? "Pemilik Kos" : "Dinda"}
+            {role === "admin" ? "Pemilik Kos" : "Penghuni Kos"}
           </h3>
         </div>
 
         <button
-          onClick={() => navigate("/login")}
+          type="button"
+          onClick={handleLogout}
           className="flex w-full items-center gap-3 bg-gradient-to-r from-[#0F766E] to-[#14B8A6] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
         >
           <LogOut size={19} />
